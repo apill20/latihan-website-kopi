@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk UMKM - Kopi Nusantara</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- <nav>
+        <div class="nav-container">
+        <div class="logo">
+        <img src="images/logo.png" alt="Logo Kopi Nusantara" />
+        </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html" class="active">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>  -->
+    
+    <main>
+        <h2>Produk Unggulan Kami</h2>
+        <p>Berikut daftar produk kopi Nusantara yang kami sediakan:</p>
+
+        <table border="1" cellspace="0" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Ukuran</th>
+                    <th>Harga</th>
+                    <th>Jenis</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Kopi Arabika Gayo</td> 
+                    <td>250g</td> 
+                    <td>Rp 45.000</td> 
+                    <td rowspan="2" style="vertical-align: top;"> Arabika</td>
+                    
+                </tr>
+
+                <tr>
+                    <td>Kopi Arabika PetungKriyono</td>
+                    <td>300g</td>
+                    <td>Rp 48.500</td>
+                </tr>
+                <tr>
+                    <td>Kopi Robusta Batang</td>
+                    <td>300g</td>
+                    <td>Rp 46.000</td>
+                    <td rowspan="3" style="vertical-align: top;"> Robusta</td>
+                </tr>
+
+                <tr>
+                    <td>Kopi Robusta Temanggung</td> 
+                    <td>250g</td> 
+                    <td>Rp 38.000</td>
+                </tr>
+                <tr>
+                    <td>Kopi Robusta Lingoasri</td>
+                    <td>225</td>
+                    <td>Rp 35.000</td>
+                </tr>
+                <tr>
+                    <td>Kopi Liberika Riau</td> 
+                    <td>250g</td> 
+                    <td>Rp 42.000</td> 
+                    <td rowspan="1" style="vertical-align: top;"> Liberika</td>
+                </tr>
+
+                <tr>
+                    <td colspan="4" style="text-align: center; background-color: paleturquoise;" > Semua Harga Termasuk PPN</td>
+                </tr>
+
+                <tr>
+            </tbody>
+        </table>
+
+        <div class="card">
+            <h3>Profil Produk</h3>
+            <img src="images/kopiArabica.jpg" alt="Kemasan Kopi Arabika">
+            <p>Kopi ini berasal dari dataran tinggi gayo. memiliki cita rasa asam segar dan aroma khas</p>
+
+            <h3>Rating Produk: <span id="hasil-rating"></span></h3>
+        </div>
+
+        <div class="card">
+            <h3>Layanan Unggulan:</h3>
+            <ul id="layanan-list"></ul>
+        </div>
+        
+        <div class="card">
+            <h3>Dengarkan Cerita Kami</h3>
+            <audio controls> 
+                <source src="audio/coffee-drink.mp3" type="audio/mpeg"> 
+                Browser Anda tidak mendukung audio. 
+            </audio>
+        </div>
+
+        <div class="card">
+            <h3>Video Kami</h3>
+            <video width="300" height="200" controls> 
+                <source src="video/videokopi.mp4" type="video/mp4"> 
+                Browser Anda tidak mendukung video. 
+            </video>
+        </div>
+
+        <div class="card">
+            <h3>Form Pemesanan</h3>
+            <form onsubmit="return cekForm()">
+                <input type="text" id="namaProduk" placeholder="Nama Produk"><br>
+                <input type="number" id="jumlah" placeholder="Jumlah"><br>
+                <button type="submit">Pesan</button>
+            </form>
+        </div>
+    </main>
+    
+    <h3>Daftar Wishlist Produk</h3>
+    <form>
+        <input type="text" id="produkInput" placeholder="Nama produk...">
+        <p>Preview: <span id="previewProduk"></span></p>
+        <button id="tambahBtn">Tambah Produk</button>
+    </form>
+
+    <ul id="daftarProduk"></ul>
+    <hr />
+
+    <label for="temaSelect">Pilih Tema Warna: </label>
+    <select id="temaSelect">
+        <option value="white">Putih</option>
+        <option value="lightblue">Biru Muda</option>
+        <option value="lightyellow">Kuning Muda</option>
+    </select>
+
+    <footer>
+        <p>&copy; 2025 Kopi Nusantara</p>
+    </footer>
+
+    <script>
+    //Event
+        document.addEventListener("DOMContentLoaded", function() {
+            const produkInput = document.getElementById("produkInput");
+            const tambahBtn = document.getElementById("tambahBtn");
+            const daftarProduk = document.getElementById("daftarProduk");
+            const previewProduk = document.getElementById("previewProduk");
+            const temaSelect = document.getElementById("temaSelect"); 
+            
+            //Event 1: Tambah Produk ke daftar (click)
+            tambahBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                const namaProduk = produkInput.value.trim();
+                if (namaProduk !== "") {
+                    const li = document.createElement("li");
+                    li.textContent = namaProduk;
+
+                //Tambahkan Event Hapus (dblclick)
+                    li.addEventListener("dblclick", () => {
+                        if (confirm("Yakin ingin menghapus produk ini?")) {
+                            li.remove();
+                        }
+                    });
+
+                    daftarProduk.appendChild(li);
+                    produkInput.value = "";
+                    previewProduk.textContent = "";
+                }
+            });
+
+            //Event 2: Preview input secara langsung (keyup)
+            produkInput.addEventListener("keyup", function () {
+                previewProduk.textContent = produkInput.value;
+            });
+
+            //Event 3: Ubah tema background (change)
+            temaSelect.addEventListener("change", function () {
+                document.body.style.backgroundColor = temaSelect.value;
+            });
+        })
+
+    //Rating Produk
+        let rating = 4;
+        if (rating >= 4.5) {
+            document.getElementById("hasil-rating").textContent = "★★★★★ Sangat Disarankan";
+        } else if (rating >= 3) {
+            document.getElementById("hasil-rating").textContent = "★★★ Rekomendasi Biasa";
+        } else {
+            document.getElementById("hasil-rating").textContent = "★ Tidak Direkomendasikan";
+        }
+
+    // Perulangan
+        let layanan = ["Gratis Ongkir", "Bayar di Tempat", "Garansi 30 Hari"];
+        layanan.forEach(function(item) {
+            let li = document.createElement("li");
+            li.textContent = item;
+            document.getElementById("layanan-list").appendChild(li);
+        });
+
+    //Fungsi
+    function cekForm() {
+    let nama = document.getElementById("namaProduk").value;
+    let jumlah = document.getElementById("jumlah").value;
+        if (nama === "" || jumlah === "") {
+            alert("Semua kolom wajib diisi.");
+            return false;
+        }
+        if (jumlah <= 0) {
+            alert("Jumlah harus lebih dari 0");
+            return false;
+        }
+        alert("Pemesanan berhasil dikirim!");
+        return true;
+        }
+    </script>
+</body>
+</html>
